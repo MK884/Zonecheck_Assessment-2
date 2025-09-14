@@ -1,5 +1,4 @@
-// src/components/Dashboard.js
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -21,11 +20,11 @@ import Animated, {
   runOnJS,
 } from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
-import {ModalTrigger} from './AnimatedModal';
+import { ModalTrigger } from './AnimatedModal';
 
-const {width: screenWidth, height: screenHeight} = Dimensions.get('window');
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-export const Dashboard = ({navigation}) => {
+export const Dashboard = ({ navigation }) => {
   const [currentTime, setCurrentTime] = useState(new Date());
 
   // Animation values
@@ -40,7 +39,7 @@ export const Dashboard = ({navigation}) => {
   useEffect(() => {
     startEntranceAnimation();
     startFloatingAnimation();
-    
+
     // Update time every minute
     const timeInterval = setInterval(() => {
       setCurrentTime(new Date());
@@ -51,23 +50,26 @@ export const Dashboard = ({navigation}) => {
 
   const startEntranceAnimation = () => {
     // Header animation
-    headerOpacity.value = withDelay(200, withTiming(1, {duration: 800}));
-    headerTranslateY.value = withDelay(200, withSpring(0, {damping: 15}));
+    headerOpacity.value = withDelay(200, withTiming(1, { duration: 800 }));
+    headerTranslateY.value = withDelay(200, withSpring(0, { damping: 15 }));
 
     // Cards animation (staggered)
-    cardOpacity.value = withDelay(600, withTiming(1, {duration: 800}));
-    cardScale.value = withDelay(600, withSpring(1, {damping: 12, stiffness: 100}));
+    cardOpacity.value = withDelay(600, withTiming(1, { duration: 800 }));
+    cardScale.value = withDelay(
+      600,
+      withSpring(1, { damping: 12, stiffness: 100 }),
+    );
 
     // Stats animation
-    statsOpacity.value = withDelay(1000, withTiming(1, {duration: 600}));
-    statsTranslateX.value = withDelay(1000, withSpring(0, {damping: 15}));
+    statsOpacity.value = withDelay(1000, withTiming(1, { duration: 600 }));
+    statsTranslateX.value = withDelay(1000, withSpring(0, { damping: 15 }));
   };
 
   const startFloatingAnimation = () => {
     const animate = () => {
       floatingElementRotation.value = withSequence(
-        withTiming(360, {duration: 20000}),
-        withTiming(0, {duration: 0})
+        withTiming(360, { duration: 20000 }),
+        withTiming(0, { duration: 0 }),
       );
       setTimeout(animate, 20000);
     };
@@ -78,35 +80,35 @@ export const Dashboard = ({navigation}) => {
   const headerAnimatedStyle = useAnimatedStyle(() => {
     return {
       opacity: headerOpacity.value,
-      transform: [{translateY: headerTranslateY.value}],
+      transform: [{ translateY: headerTranslateY.value }],
     };
   });
 
   const cardAnimatedStyle = useAnimatedStyle(() => {
     return {
       opacity: cardOpacity.value,
-      transform: [{scale: cardScale.value}],
+      transform: [{ scale: cardScale.value }],
     };
   });
 
   const statsAnimatedStyle = useAnimatedStyle(() => {
     return {
       opacity: statsOpacity.value,
-      transform: [{translateX: statsTranslateX.value}],
+      transform: [{ translateX: statsTranslateX.value }],
     };
   });
 
   const floatingAnimatedStyle = useAnimatedStyle(() => {
     return {
-      transform: [{rotate: `${floatingElementRotation.value}deg`}],
+      transform: [{ rotate: `${floatingElementRotation.value}deg` }],
     };
   });
 
-  const formatTime = (date) => {
-    return date.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+  const formatTime = date => {
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
-  const formatDate = (date) => {
+  const formatDate = date => {
     return date.toLocaleDateString([], {
       weekday: 'long',
       year: 'numeric',
@@ -115,23 +117,20 @@ export const Dashboard = ({navigation}) => {
     });
   };
 
-  const AnimatedCard = ({children, delay = 0, colors, onPress}) => {
+  const AnimatedCard = ({ children, delay = 0, colors, onPress }) => {
     const scale = useSharedValue(1);
     const opacity = useSharedValue(0);
     const translateY = useSharedValue(20);
 
     useEffect(() => {
-      opacity.value = withDelay(delay, withTiming(1, {duration: 600}));
-      translateY.value = withDelay(delay, withSpring(0, {damping: 15}));
+      opacity.value = withDelay(delay, withTiming(1, { duration: 600 }));
+      translateY.value = withDelay(delay, withSpring(0, { damping: 15 }));
     }, []);
 
     const animatedStyle = useAnimatedStyle(() => {
       return {
         opacity: opacity.value,
-        transform: [
-          {scale: scale.value},
-          {translateY: translateY.value},
-        ],
+        transform: [{ scale: scale.value }, { translateY: translateY.value }],
       };
     });
 
@@ -154,8 +153,8 @@ export const Dashboard = ({navigation}) => {
         >
           <LinearGradient
             colors={colors}
-            start={{x: 0, y: 0}}
-            end={{x: 1, y: 1}}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={styles.cardGradient}
           >
             {children}
@@ -165,11 +164,11 @@ export const Dashboard = ({navigation}) => {
     );
   };
 
-  const StatCard = ({title, value, icon, delay = 0}) => {
+  const StatCard = ({ title, value, icon, delay = 0 }) => {
     const animatedStyle = useAnimatedStyle(() => {
       return {
         opacity: statsOpacity.value,
-        transform: [{translateX: statsTranslateX.value}],
+        transform: [{ translateX: statsTranslateX.value }],
       };
     });
 
@@ -184,8 +183,12 @@ export const Dashboard = ({navigation}) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-      
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor="transparent"
+        translucent
+      />
+
       {/* Background gradient */}
       <LinearGradient
         colors={['#667eea', '#764ba2']}
@@ -200,7 +203,10 @@ export const Dashboard = ({navigation}) => {
         <View style={[styles.floatingCircle, styles.floatingCircle2]} />
       </View>
 
-      <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Header */}
         <Animated.View style={[styles.header, headerAnimatedStyle]}>
           <View style={styles.timeContainer}>
@@ -231,35 +237,25 @@ export const Dashboard = ({navigation}) => {
             </Text>
           </AnimatedCard>
 
-          <AnimatedCard
-            delay={1000}
-            colors={['#a8edea', '#fed6e3']}
-          >
+          <AnimatedCard delay={1000} colors={['#a8edea', '#fed6e3']}>
             <Text style={styles.cardEmoji}>🎨</Text>
             <Text style={styles.cardTitle}>Modal Animations</Text>
             <Text style={styles.cardSubtitle}>
               Smooth scale and opacity transitions
             </Text>
             <View style={styles.modalButtons}>
-              <ModalTrigger
-                title="Success Modal"
-                type="success"
-              >
+              <ModalTrigger title="Success" type="success">
                 <Text style={styles.modalContent}>
-                  This is a success modal with beautiful animations! 
-                  The modal scales in smoothly and has a lovely gradient background.
+                  This is a success modal with beautiful animations! The modal
+                  scales in smoothly and has a lovely gradient background.
                 </Text>
               </ModalTrigger>
-              
-              {/* <View style={styles.modalButtonSpacer} /> */}
-              
-              <ModalTrigger
-                title="Info Modal"
-                type="info"
-              >
+
+              <ModalTrigger title="Info Modal" type="info">
                 <Text style={styles.modalContent}>
-                  This modal demonstrates smooth transitions with React Native Reanimated.
-                  Notice the scale animation and backdrop fade effects.
+                  This modal demonstrates smooth transitions with React Native
+                  Reanimated. Notice the scale animation and backdrop fade
+                  effects.
                 </Text>
               </ModalTrigger>
             </View>
@@ -321,7 +317,7 @@ const styles = StyleSheet.create({
     fontWeight: '300',
     color: 'white',
     textShadowColor: 'rgba(0, 0, 0, 0.3)',
-    textShadowOffset: {width: 0, height: 2},
+    textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
   },
   dateText: {
@@ -335,7 +331,7 @@ const styles = StyleSheet.create({
     color: 'white',
     textAlign: 'center',
     textShadowColor: 'rgba(0, 0, 0, 0.3)',
-    textShadowOffset: {width: 0, height: 2},
+    textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 4,
   },
   statsContainer: {
@@ -398,7 +394,7 @@ const styles = StyleSheet.create({
     color: 'white',
     marginBottom: 8,
     textShadowColor: 'rgba(0, 0, 0, 0.3)',
-    textShadowOffset: {width: 0, height: 1},
+    textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 2,
   },
   cardSubtitle: {
@@ -410,7 +406,9 @@ const styles = StyleSheet.create({
   modalButtons: {
     flexDirection: 'row',
     marginTop: 10,
-    gap:8
+    gap: 8,
+    alignItems:'center',
+    justifyContent:'center'
   },
   modalButtonSpacer: {
     width: 10,

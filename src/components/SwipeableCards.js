@@ -1,4 +1,3 @@
-// src/components/SwipeableCards.js
 import React, {useState} from 'react';
 import {
   View,

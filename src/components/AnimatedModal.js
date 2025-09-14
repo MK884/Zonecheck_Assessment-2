@@ -275,9 +275,12 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 25,
     elevation: 25,
+    // Ensure modal is centered
+    alignSelf: 'center',
   },
   modalGradient: {
     minHeight: 200,
+    // Remove any flex properties that might interfere
   },
   modalHeader: {
     alignItems: 'center',
@@ -319,6 +322,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
     minHeight: 60,
+    // Remove conflicting styles - this was causing the centering issue
   },
   modalFooter: {
     paddingHorizontal: 20,
@@ -349,7 +353,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 8,
-    flex:1
   },
   triggerGradient: {
     paddingHorizontal: 24,
@@ -361,6 +364,16 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 16,
     fontWeight: '600',
+  },
+  // Additional style for content text
+  modalContentText: {
+    color: 'white',
+    fontSize: 16,
+    lineHeight: 24,
+    textAlign: 'center',
+    textShadowColor: 'rgba(0, 0, 0, 0.2)',
+    textShadowOffset: {width: 0, height: 1},
+    textShadowRadius: 2,
   },
 });
 

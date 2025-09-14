@@ -1,4 +1,3 @@
-// src/components/SplashScreen.js
 import React, {useEffect} from 'react';
 import {
   View,
